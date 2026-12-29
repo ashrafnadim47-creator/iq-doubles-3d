@@ -6,7 +6,7 @@ on:
       shards:
         description: "Number of parallel render shards"
         required: false
-        default: "16"
+        default: "20"
       total_frames:
         description: "Total film frames at 30fps (29461 = 16.37 min)"
         required: false
@@ -41,7 +41,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
@@ -62,7 +62,7 @@ jobs:
           npx remotion render src/index.ts Film "out/shards/shard_${{ matrix.shard }}.mp4" \
             --frames="${{ matrix.start }}-${{ matrix.end }}" \
             --crf="${{ github.event.inputs.crf }}" \
-            --gl=angle-egl \
+            --gl=swangle \
             --concurrency=2 \
             --muted
       - uses: actions/upload-artifact@v4
