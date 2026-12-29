@@ -1,6 +1,12 @@
 name: Render 3D Film (Parallel Remotion Shards)
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/render_remotion.yml"
+      - "src/stage.ts"
+      - "src/film/film.ts"
   workflow_dispatch:
     inputs:
       shards:
@@ -25,8 +31,8 @@ jobs:
       - id: gen
         run: |
           node -e '
-            const n = parseInt("${{ github.event.inputs.shards }}", 10) || 16;
-            const total = parseInt("${{ github.event.inputs.total_frames }}", 10) || 39600;
+            const n = parseInt("${{ github.event.inputs.shards || '20' }}", 10) || 20;
+            const total = parseInt("${{ github.event.inputs.total_frames || '29461' }}", 10) || 29461;
             const chunk = Math.ceil(total / n);
             const items = [];
             for (let i = 0; i < n; i++) {
@@ -61,8 +67,8 @@ jobs:
           mkdir -p out/shards
           npx remotion render src/index.ts Film "out/shards/shard_${{ matrix.shard }}.mp4" \
             --frames="${{ matrix.start }}-${{ matrix.end }}" \
-            --scale=0.667 \
-            --crf="${{ github.event.inputs.crf }}" \
+            --scale=0.5 \
+            --crf="${{ github.event.inputs.crf || '18' }}" \
             --gl=swangle \
             --concurrency=2 \
             --muted
