@@ -61,6 +61,7 @@ jobs:
           mkdir -p out/shards
           npx remotion render src/index.ts Film "out/shards/shard_${{ matrix.shard }}.mp4" \
             --frames="${{ matrix.start }}-${{ matrix.end }}" \
+            --scale=0.667 \
             --crf="${{ github.event.inputs.crf }}" \
             --gl=swangle \
             --concurrency=2 \
