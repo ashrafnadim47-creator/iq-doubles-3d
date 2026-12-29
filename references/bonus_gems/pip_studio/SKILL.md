@@ -1,0 +1,24 @@
+---
+name: pip-studio
+description: Make or revise fast, original, code-animated YouTube what-if stories in the Pip / endsanimations niche. Use for Pip episodes, yellow lead, new cast, title and hook research, English narration, minute-first approval, and two independent all-frame reviews. Also supports character-only, script-only and repair requests.
+---
+
+# Pip Studio
+
+Default to the user's language for updates (often Hinglish), English for the film. Honor a different language, a supplied topic or a narrower deliverable. Treat a request to install or explain this skill separately from an episode order. Preserve the previous cut in a separate folder on repairs.
+
+## Pace comes first
+
+Use [fast timing](references/pace.md) when choosing the topic, staging the opening and checking the actual cut. The user has specifically rejected the slow Special Delivery v2 edit. The benchmark is the first minute of the 1920 reference and the revised chase sequence. Give Pip an urgent visible action in the first shot. Fast means a new choice, obstacle, result or visual joke every few seconds. Draw these events and cut on them. Speeding up the whole export, animating noise or moving a camera over a held illustration does not solve slow storytelling.
+
+## Episode order
+
+1. **Lead first.** Use the yellow Pip from the latest code-drawn minute as the recurring protagonist unless the user asks for another lead. Read [production](references/production.md) and create a fresh project. Show the actual full-body transparent PNG and expression sheet before presenting titles. If this exact design is already accepted, keep it. For first-time or changed lead approval, ask once after showing the art, then research independently while waiting. Do not start film production until the required character approval. Explicit advance approval counts.
+2. **Research and write.** Follow [writing](references/writing.md). Check earlier episodes and the channel sample, research fresh options with sources, select a title and write an original complete spoken script with a strong first minute and a resolved ending. Present the chosen title, hook and script before rendering. For a character, title, or script-only task stop at the requested output.
+3. **Design the episode.** Keep the lead recognizable. Invent distinct supporting characters, voices, jobs, motives, silhouettes, movement and environments on every new story. Retain each identity within the episode. Show the cast sheet. Build a beat-by-beat storyboard with source, speech, action, camera, hand contacts, sound cues and state carried across cuts. Check the full story against the title, even when only the opening will be filmed.
+4. **Make the actual opening minute.** Follow [production](references/production.md) for animation, original audio, captions and rendering. Use code for visuals, no ImageGen. Deliver a 60.000-second 1920 × 1080, 30 fps demo with dialogue or narration, score and effects. Keep the full script separate from the minute's timeline. Do not produce the remaining movie yet.
+5. **Run two reviewers concurrently.** Follow [review](references/review.md) on the encoded output. Have both reviewers explicitly flag sluggish action, lulls in the narration or unnecessarily long setup. Both agents independently inspect every frame from the first to the last. Neither splits the range. Correct verified mistakes at source, regenerate, and repeat both full reviews on the new file. State actual resolution, limits and any unresolved findings. Never promise a perfect frame or report a visual inspection based only on code.
+6. **Deliver and wait.** Link the new MP4 first, then art, title, script, sources, storyboard, subtitles, both reports, frame log and editable source. Ask once in the user's language whether to make the full video from this demo. A correction request means revise and review the minute, then wait again. Only explicit approval for this episode authorizes the full movie. Do not publish.
+7. **After approval.** Preserve approved shots and voice through the join, checking the boundary for duplicated words, fades, reintroduced props and music jumps. Animate the rest of the script, answer the question and land the final callback. Render the complete movie and apply the same two full reviews to its entire length including the first minute. Deliver the final MP4, captions, project, source notes and review evidence. Update series history.
+
+For a repair, inspect the actual project, cue sheet and prior findings. Preserve accepted timing and audio unless the user requests changes or a documented problem requires a change. Run both reviewers on the old cut to locate unspecified issues, then on each repaired export. Do not invent a new premise for a repair.

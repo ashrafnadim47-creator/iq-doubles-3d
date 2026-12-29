@@ -1,0 +1,72 @@
+name: Render 3D Film (Parallel Remotion Shards)
+
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "Number of parallel render shards"
+        required: false
+        default: "16"
+      total_frames:
+        description: "Total film frames at 30fps (29461 = 16.37 min)"
+        required: false
+        default: "29461"
+      crf:
+        description: "H.264 CRF quality"
+        required: false
+        default: "18"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - id: gen
+        run: |
+          node -e '
+            const n = parseInt("${{ github.event.inputs.shards }}", 10) || 16;
+            const total = parseInt("${{ github.event.inputs.total_frames }}", 10) || 39600;
+            const chunk = Math.ceil(total / n);
+            const items = [];
+            for (let i = 0; i < n; i++) {
+              const start = i * chunk;
+              const end = Math.min(total - 1, (i + 1) * chunk - 1);
+              if (start <= end) items.push({ shard: String(i).padStart(2, "0"), start, end });
+            }
+            const out = JSON.stringify(items);
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT, "matrix=" + out + "\n");
+          '
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium deps for Remotion
+        run: npx remotion browser ensure
+      - name: Render shard ${{ matrix.shard }} (${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p out/shards
+          npx remotion render src/index.ts Film "out/shards/shard_${{ matrix.shard }}.mp4" \
+            --frames="${{ matrix.start }}-${{ matrix.end }}" \
+            --crf="${{ github.event.inputs.crf }}" \
+            --gl=angle-egl \
+            --concurrency=2 \
+            --muted
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: out/shards/shard_${{ matrix.shard }}.mp4
+          retention-days: 7

@@ -1,0 +1,38 @@
+# Lessons (add new ones at the bottom, never delete)
+- Seated people need the hip on the seat and the knee bent. A straight leg on a bench reads as standing.
+- A raised arm looks right only when the elbow bows outside the head.
+- Lifted objects: show the hands touching the underside.
+- Shade tint must stay very pale, or skin turns purple.
+- Check annoyed and worried brows on the sheet: inner ends down = angry, inner ends up = worried.
+- The user rejected the hero twice: first for a nose, ears, thin lines and claw hands, then for having hair. The hero stays bald, round and white, with only brows, eyes and mouth. Difference comes from clothes and colour only.
+- Before showing characters, put them next to the user's reference stills and compare head, eyes, brows, mouth, hands and line weight one by one. Get the character approved before rendering any clip.
+- A storyboard of still pictures was rejected: "characters don't move, not natural". Always show a moving storyboard with walking, doors, camera moves and scene changes.
+- Every action must follow the line being spoken. Read the line, then look at the frame at that second.
+- Backgrounds must look clean and HD: real rooms with wallpaper, wood floor, windows with a view; clear ground textures; little blur; render at 1.5x size.
+- A walking person seen from the side turns slightly to the camera so the face shows. A running person pumps fists and bounces, or it reads as walking.
+- Doors that open inward read as open; doors that open toward the camera hide people.
+- Leaves or lamps exactly behind a head look like ears or hats. Move the prop.
+- Night tints must stay almost white, or white faces turn blue.
+- A plant, cactus or chair in front of the subject is the most common fault in wide shots. Check the end of every camera move too.
+- When something is handed over, show both people from the side. From behind, one hides the other.
+- Knocks from behind hide the face and the hand. Film them from the side.
+- Animals and small children at a table must stand on a bench, or only their heads show.
+- Shouting hands sit beside the mouth, not above the head.
+- Held items must be bigger than the hand, or the hand hides them.
+- An object that matters at the end must be visible in the first scenes.
+- Clocks and window views must fit the hour in every shot.
+- Sound effects: the user wants them low under the voice, free ones, and in every film.
+- People in a doorway seen from the side must stand in front of the frame, or the frame slices the head. Never fade a person in behind a door: it looks like a ghost.
+- A crying or singing sound that does not fit is worse than none. Leave it out and say so.
+- Hands were rejected three times (too big, not joined, stiff). Since then everybody new gets `arm3: true` and talks with `GS()`. Longer legs and proper shoes for standing presenters.
+- Special people of one story (glowing eyes, buttons, frozen grey) must be switched on inside that film, never in the cast itself, or they leak into every film.
+- The user's PC printed "Done" with an empty out folder, then "No browser found": Node 26 breaks the browser download of Remotion. `tools/render.mjs` (inside every packed project) fetches its own browser, falls back to installed Chrome or Edge, and tries safer graphics modes. Keep it.
+- The test scale must give whole numbers of pixels: .5 works, .6667 does not.
+- The PC renderer (webpack) stops on a wrong import name that the fast check lets through. Always test the packed folder.
+- A face wash with a warm or yellow `tint` turns white faces brown. Warm the lamps and the walls instead.
+- People in water: `clipY` cuts them at the waterline, the position follows `SK.waveH(x, z, T)`, a foam ring hides the cut.
+- A second person exactly behind the hero looks like a mistake. Move them aside, also for the end of the camera move.
+- Same scene, same hour: a dinner called "evening" needs a dark window.
+- Put something down and show it lying there in the next shot. Do not let it jump out of the hand inside one shot.
+- Moments that make these stories work: a rule you can see (eyes go empty, the world turns grey), one sound for it that comes back every time, and one object from the start that explains the ending.
+- Send title and description together with the project, without being asked.
